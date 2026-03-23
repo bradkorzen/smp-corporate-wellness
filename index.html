@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Monica Proper — Corporate Wellness</title>
+<style>
+  /* Reset */
+  body, table, td, p, a, li { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  body { margin: 0; padding: 0; width: 100% !important; background-color: #f5f3ef; }
+
+  /* Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  /* Base */
+  .email-wrapper { background-color: #f5f3ef; padding: 40px 20px; }
+  .email-body { max-width: 680px; margin: 0 auto; background-color: #ffffff; }
+
+  /* Typography */
+  .spaced { letter-spacing: 0.25em; text-transform: uppercase; }
+  .spaced-tight { letter-spacing: 0.15em; text-transform: uppercase; }
+  .serif { font-family: 'Cormorant Garamond', 'Georgia', serif; }
+  .sans { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+
+  /* Colors */
+  .text-primary { color: #1a1a1a; }
+  .text-secondary { color: #6b6560; }
+  .text-accent { color: #8b7d6b; }
+  .bg-cream { background-color: #f5f3ef; }
+  .bg-dark { background-color: #1a1a1a; }
+  .bg-warm { background-color: #f0ebe4; }
+
+  /* Sections */
+  .section { padding: 50px 50px; }
+  .section-divider { border: none; border-top: 1px solid #e5e0d8; margin: 0; }
+
+  /* Section number */
+  .section-num {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: #8b7d6b;
+    margin-bottom: 6px;
+  }
+
+  /* Section title */
+  .section-title {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+  }
+
+  .section-subtitle {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8b7d6b;
+    margin: 0 0 36px 0;
+  }
+
+  /* Headlines */
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: #1a1a1a;
+    margin: 0 0 20px 0;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #1a1a1a;
+    margin: 0 0 16px 0;
+  }
+
+  h3 {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+  }
+
+  /* Body text */
+  .body-text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #3a3632;
+    margin: 0 0 20px 0;
+  }
+
+  .body-small {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #6b6560;
+    margin: 0 0 16px 0;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: #1a1a1a;
+    border-left: 2px solid #8b7d6b;
+    padding: 10px 0 10px 30px;
+    margin: 36px 0;
+  }
+
+  .pull-quote-attr {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: #8b7d6b;
+    margin-top: 12px;
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* CTA Button */
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #ffffff !important;
+    background-color: #1a1a1a;
+    text-decoration: none;
+    padding: 16px 36px;
+    margin: 8px 8px 8px 0;
+  }
+
+  .cta-btn-outline {
+    display: inline-block;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #1a1a1a !important;
+    background-color: transparent;
+    border: 1px solid #1a1a1a;
+    text-decoration: none;
+    padding: 15px 35px;
+    margin: 8px 8px 8px 0;
+  }
+
+  /* Badge */
+  .badge-new {
+    display: inline-block;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background-color: #8b7d6b;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Modality card */
+  .modality-card {
+    background-color: #f5f3ef;
+    padding: 32px;
+    margin-bottom: 20px;
+  }
+
+  .modality-name {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin: 0 0 10px 0;
+  }
+
+  .modality-desc {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #3a3632;
+    margin: 0 0 12px 0;
+  }
+
+  .science-note {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.5;
+    color: #8b7d6b;
+    margin: 0;
+  }
+
+  /* Schedule grid */
+  .schedule-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+  }
+  .schedule-grid td {
+    vertical-align: top;
+    padding: 16px 20px;
+    border: 1px solid #e5e0d8;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #3a3632;
+  }
+  .schedule-grid .day-header {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8b7d6b;
+    padding-bottom: 8px;
+  }
+
+  /* Surya section */
+  .surya-block {
+    background-color: #f0ebe4;
+    padding: 40px;
+    margin: 24px 0;
+  }
+
+  /* Awards */
+  .award-item {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8b7d6b;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e0d8;
+  }
+
+  /* Package card */
+  .package-card {
+    border: 1px solid #e5e0d8;
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+  .package-duration {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: #8b7d6b;
+    line-height: 1;
+    margin: 0 0 4px 0;
+  }
+  .package-unit {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8b7d6b;
+    margin: 0 0 20px 0;
+  }
+  .package-name {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin: 0 0 14px 0;
+  }
+  .package-item {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 2;
+    color: #3a3632;
+  }
+  .package-item span {
+    color: #8b7d6b;
+    margin-right: 8px;
+  }
+
+  /* Footer */
+  .footer {
+    background-color: #1a1a1a;
+    padding: 50px;
+    text-align: center;
+  }
+  .footer p {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #9a9590;
+    margin: 0;
+  }
+  .footer a { color: #c4b9a8; text-decoration: none; }
+  .footer .tagline {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #c4b9a8;
+    margin-bottom: 24px;
+  }
+
+  /* Responsive */
+  @media only screen and (max-width: 680px) {
+    .section { padding: 36px 28px; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 24px; }
+    .pull-quote { font-size: 20px; }
+    .schedule-grid td { display: block; width: 100%; border-bottom: none; }
+    .footer { padding: 36px 28px; }
+    .surya-block { padding: 28px; }
+    .package-card { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="email-wrapper">
+<div class="email-body">
+
+<!-- ============================================ -->
+<!-- HEADER -->
+<!-- ============================================ -->
+<div style="background-color: #1a1a1a; padding: 48px 50px; text-align: center;">
+  <p style="font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: #c4b9a8; margin: 0 0 6px 0;">
+    S A N T A &nbsp; M O N I C A &nbsp; P R O P E R
+  </p>
+  <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; font-weight: 300; letter-spacing: 0.15em; color: #9a9590; margin: 0;">
+    Corporate Wellness &nbsp; · &nbsp; Spring 2026
+  </p>
+</div>
+
+<!-- ============================================ -->
+<!-- 01 — HERO -->
+<!-- ============================================ -->
+<div class="section" style="padding: 60px 50px 50px 50px; text-align: center;">
+  <p class="section-num">01</p>
+  <p class="section-title">An Invitation</p>
+  <p class="section-subtitle">For Our Valued Corporate Partners</p>
+
+  <h1 style="margin-bottom: 28px;">
+    Recovery Is the New<br>Performance Strategy
+  </h1>
+
+  <p class="body-text" style="max-width: 540px; margin: 0 auto 24px auto; text-align: center;">
+    The world's most innovative companies — from Silicon Valley to Wall Street — are rethinking wellness. Not spa days. Not team yoga. Science-backed recovery protocols, biometric-driven programming, and shared transformative experiences that measurably improve how your team performs, recovers, and leads.
+  </p>
+  <p class="body-text" style="max-width: 540px; margin: 0 auto 0 auto; text-align: center;">
+    Santa Monica Proper has built one of the most complete corporate wellness programs on the West Coast. Here's what's inside.
+  </p>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- 02 — SURYA SPA -->
+<!-- ============================================ -->
+<div class="section">
+  <p class="section-num">02</p>
+  <p class="section-title">Surya Spa</p>
+  <p class="section-subtitle">A 3,000 Sq Ft Ayurvedic Sanctuary</p>
+
+  <p class="body-text">
+    Created in collaboration with <strong>Dr. Martha Soffer</strong> — an internationally acclaimed Ayurvedic doctor, chef, and herbalist — Surya Spa is the centerpiece of our wellness program. Six private treatment rooms, herbal-infused steam rooms, a private meditation room, and custom oils made nightly for each individual guest.
+  </p>
+
+  <div class="pull-quote">
+    "The most transformative spa experience in America. A place where ancient Ayurvedic wisdom meets modern luxury."
+    <div class="pull-quote-attr">— Forbes</div>
+  </div>
+
+  <!-- Awards -->
+  <div style="margin: 36px 0;">
+    <h3>Recognition</h3>
+    <div class="award-item">Best Spas in the World 2024 — Elle</div>
+    <div class="award-item">Best Hotel Spas Across the Globe — Goop</div>
+    <div class="award-item">Best Wellness Destinations — Forbes</div>
+    <div class="award-item">Best of City: Best Ayurvedic Spa — Angeleno</div>
+    <div class="award-item" style="border-bottom: none;">Best New Hotel Spa — Sunset Magazine</div>
+  </div>
+
+  <!-- Signature Treatments -->
+  <div style="margin: 40px 0 0 0;">
+    <h3>Signature Treatments</h3>
+
+    <div class="surya-block">
+      <p class="modality-name">Abhyanga</p>
+      <p class="modality-desc">Our signature four-handed massage with warm herbalized oils custom-made nightly for each guest. The quintessential Surya experience.</p>
+      <p class="science-note">From $368 &nbsp;·&nbsp; 60–90 minutes</p>
+    </div>
+
+    <div class="surya-block">
+      <p class="modality-name">Vishesh Deep Tissue</p>
+      <p class="modality-desc">Ayurvedic deep tissue therapy for releasing chronic tension and toxins. Ideal for executives carrying stress in the body.</p>
+      <p class="science-note">From $268 &nbsp;·&nbsp; 60–120 minutes</p>
+    </div>
+
+    <div class="surya-block">
+      <p class="modality-name">Udvartana</p>
+      <p class="modality-desc">Abhyanga massage combined with a full-body Ayurvedic herbal scrub for complete rejuvenation.</p>
+      <p class="science-note">From $415 &nbsp;·&nbsp; 90–120 minutes</p>
+    </div>
+
+    <div class="surya-block">
+      <p class="modality-name">Ayurvedic Consultation</p>
+      <p class="modality-desc">Personalized Dosha assessment with tongue diagnostics and a tailored wellness plan your team takes home.</p>
+      <p class="science-note">$375 &nbsp;·&nbsp; 60 minutes</p>
+    </div>
+  </div>
+
+  <!-- Extended Retreats -->
+  <div style="margin: 40px 0 0 0;">
+    <h3>Extended Wellness Retreats</h3>
+    <div class="modality-card">
+      <span class="badge-new">Signature Experience</span>
+      <p class="modality-name">Panchakarma Wellness Retreat</p>
+      <p class="modality-desc">An immersive 3–28 day Ayurvedic detox and rejuvenation program featuring daily 3.5–4 hour treatments, consultations with Dr. Martha Soffer, yoga, sound baths, and cooking classes. The ultimate executive reset — inspired by the deep-immersion protocols at SHA Wellness Clinic and Lanserhof.</p>
+      <p class="science-note">From $3,140 &nbsp;·&nbsp; 3–28 days &nbsp;·&nbsp; Customizable for groups</p>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- 03 — THE RECOVERY LAB -->
+<!-- ============================================ -->
+<div class="section">
+  <p class="section-num">03</p>
+  <p class="section-title">The Recovery Lab</p>
+  <p class="section-subtitle">Science-Backed Modalities &amp; Protocols</p>
+
+  <p class="body-text">
+    Our recovery suite draws from the same science used by professional sports teams, longevity clinics, and the wellness programs at companies like Google and Salesforce. Every modality is evidence-based, requires no clinical oversight, and delivers results your team can feel immediately.
+  </p>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Contrast Therapy Suite</p>
+    <p class="modality-desc">Alternating cycles of infrared sauna (160°F) and cold plunge (39°F) in a private suite. Guided protocols of 20, 30, or 45 minutes. The single most requested recovery modality at executive retreats worldwide.</p>
+    <p class="science-note">The science: Contrast therapy reduces delayed-onset muscle soreness by up to 40% and produces a sustained dopamine increase of 200–300%.</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Red Light Therapy Bed</p>
+    <p class="modality-desc">Full-body photobiomodulation using medical-grade 630nm and 850nm wavelengths. 15- and 25-minute sessions targeting cellular energy and deep tissue recovery. The same technology used by Six Senses and Equinox Body Lab.</p>
+    <p class="science-note">The science: Red/near-infrared light therapy significantly reduces inflammation markers and promotes tissue repair at the cellular level.</p>
+  </div>
+
+  <div class="modality-card">
+    <p class="modality-name">Compression Therapy Lounge</p>
+    <p class="modality-desc">NormaTec full-body compression for enhanced circulation and accelerated recovery. Set up as a social recovery bar — your team can talk, debrief, or simply decompress while the boots do the work.</p>
+    <p class="science-note">The format: Recovery lounges where colleagues socialize in compression boots have become a signature feature at Google's campus wellness centers and Canyon Ranch.</p>
+  </div>
+
+  <div class="modality-card">
+    <p class="modality-name">Guided Cold Plunge</p>
+    <p class="modality-desc">Practitioner-guided cold immersion with breathwork protocols. Watching your colleagues voluntarily enter cold water, coaching each other through it — this is team building that actually works. Groups remember it for years.</p>
+    <p class="science-note">The science: Stanford's Huberman Lab demonstrated that deliberate cold exposure produces sustained dopamine elevation — a slow, gradual rise, not a spike and crash.</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">PEMF Recovery Mats</p>
+    <p class="modality-desc">Pulsed electromagnetic field therapy mats that stimulate cellular repair and reduce inflammation while you rest. 20–30 minute sessions, often combined with guided meditation or sound therapy. A favorite at Six Senses and Aman properties worldwide.</p>
+    <p class="science-note">The science: PEMF therapy uses low-frequency electromagnetic pulses to promote recovery at the cellular level. FDA-cleared for wellness use.</p>
+  </div>
+
+  <!-- Recovery Schedule -->
+  <div style="margin: 36px 0 0 0;">
+    <h3>Guided Recovery Sessions — Weekly Schedule</h3>
+    <table class="schedule-grid">
+      <tr>
+        <td>
+          <div class="day-header">Mon / Wed / Fri</div>
+          7:00 AM — Guided Cold Plunge<br>
+          12:00 PM — Compression Drop-In<br>
+          5:30 PM — Contrast Therapy Intro
+        </td>
+        <td>
+          <div class="day-header">Tue / Thu</div>
+          6:30 AM — "The Reset" Protocol<br>
+          10:00 AM — Red Light + PEMF Sessions<br>
+          4:00 PM — Recovery Office Hours
+        </td>
+        <td>
+          <div class="day-header">Sat / Sun</div>
+          8:00 AM — Weekend Warrior Recovery<br>
+          11:00 AM — All Modalities Open<br>
+          3:00 PM — Sound + Cold (Sat)
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- 04 — GROUP EXPERIENCES -->
+<!-- ============================================ -->
+<div class="section">
+  <p class="section-num">04</p>
+  <p class="section-title">Group Experiences</p>
+  <p class="section-subtitle">Shared Moments That Transform Teams</p>
+
+  <p class="body-text">
+    The best corporate wellness programs in the world — at Aman, Six Senses, and Canyon Ranch — understand that the most powerful experiences are shared ones. These aren't classes. They're collective moments designed to build trust, presence, and connection in ways a conference room never will.
+  </p>
+
+  <div class="surya-block">
+    <span class="badge-new">Signature</span>
+    <p class="modality-name">Rooftop Sound Bath</p>
+    <p class="modality-desc">Crystal singing bowls, gongs, and chimes on our rooftop deck. Your team lies down, eyes closed, blankets provided. 60–75 minutes of zero effort, zero fitness required, profoundly different from anything in a normal workday. Scales beautifully from 10 to 50 guests.</p>
+    <p class="science-note">Private group bookings available &nbsp;·&nbsp; Can be combined with breathwork or cacao ceremony</p>
+  </div>
+
+  <div class="surya-block">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Ice Bath &amp; Breathwork Workshop</p>
+    <p class="modality-desc">A 2–3 hour guided experience combining Wim Hof-inspired breathing techniques with progressive cold exposure. The breathwork prepares the nervous system; the cold plunge seals the transformation. Companies like LinkedIn and Spotify have made this a signature team experience — participants describe it as the most memorable moment of any offsite.</p>
+    <p class="science-note">Groups of 10–30 &nbsp;·&nbsp; All experience levels welcome</p>
+  </div>
+
+  <div class="surya-block">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Cacao Ceremony</p>
+    <p class="modality-desc">Ceremonial-grade cacao — rich in theobromine, a natural heart-opener and vasodilator — shared in a group ritual with live music, intention-setting, and gentle movement. Not hot chocolate. A meaningful gathering that replaces the standard cocktail hour and creates genuine emotional connection without alcohol. Popularized by Aman and now a fixture at the world's most progressive executive retreats.</p>
+    <p class="science-note">90 minutes &nbsp;·&nbsp; Ideal as an evening experience &nbsp;·&nbsp; Groups of any size</p>
+  </div>
+
+  <div class="surya-block">
+    <p class="modality-name">Breathwork &amp; Brunch at Calabra</p>
+    <p class="modality-desc">A 60-minute guided breathwork session — not meditation, but an active, physical practice that produces immediate, tangible effects — followed by a plant-forward brunch at Calabra. The format that XPT Performance and The Class by Taryn Toomey have made famous for executive groups.</p>
+    <p class="science-note">$45 members / $75 guests &nbsp;·&nbsp; Private bookings available</p>
+  </div>
+
+  <div class="surya-block">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Beach Run Club &amp; Cold Plunge</p>
+    <p class="modality-desc">A 3-mile group run along the Santa Monica beachfront at sunrise, followed by cold plunge and stretch back at the club. All paces welcome. The kind of morning that resets an entire day — and bonds a team more than any icebreaker ever could.</p>
+    <p class="science-note">Complimentary &nbsp;·&nbsp; Every Tuesday 7:00 AM &nbsp;·&nbsp; Available for private group bookings any morning</p>
+  </div>
+
+  <div class="surya-block">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Sunset Shinrin-Yoku</p>
+    <p class="modality-desc">The Japanese art of forest bathing — a slow, guided sensory walk through Palisades Park and the surrounding coastal landscape. Not a hike. A practice of intentional stillness, observation, and presence, closing with a tea ceremony using locally foraged herbs. Aman Tokyo and Six Senses have pioneered this format; we've adapted it for the Santa Monica coastline.</p>
+    <p class="science-note">90–120 minutes &nbsp;·&nbsp; Groups of 8–20 &nbsp;·&nbsp; Certified forest bathing guide</p>
+  </div>
+
+  <div class="surya-block">
+    <p class="modality-name">Transcendental Meditation Program</p>
+    <p class="modality-desc">A 3–4 day meditation instruction program in collaboration with the David Lynch Foundation. SAP has trained over 10,000 employees in similar programs. A powerful tool for focus, stress management, and leadership clarity that your team takes with them for life.</p>
+    <p class="science-note">$910 per program &nbsp;·&nbsp; Group pricing available</p>
+  </div>
+
+  <div class="pull-quote">
+    "The most memorable part of the entire offsite. We've done rope courses and escape rooms. Nothing comes close to what a shared breathwork and cold plunge experience does for a team."
+    <div class="pull-quote-attr">— Fortune 500 Executive Retreat Participant</div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- 05 — PERFORMANCE & LONGEVITY -->
+<!-- ============================================ -->
+<div class="section">
+  <p class="section-num">05</p>
+  <p class="section-title">Performance &amp; Longevity</p>
+  <p class="section-subtitle">The Tools High Performers Actually Use</p>
+
+  <p class="body-text">
+    The line between corporate wellness and peak performance has disappeared. These are the modalities and workshops that the world's top executives, athletes, and companies are investing in — and that your team can access on-site.
+  </p>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">HRV Biofeedback Workshop</p>
+    <p class="modality-desc">Each participant gets a loaner wearable device. A facilitator guides the group through nervous system regulation exercises while everyone watches their heart rate variability respond in real-time. Goldman Sachs uses this for traders. Google's Search Inside Yourself program incorporates it. It's wellness that feels like performance optimization — because it is.</p>
+    <p class="science-note">90 minutes &nbsp;·&nbsp; Groups of 10–30 &nbsp;·&nbsp; Each participant receives a personal stress-regulation protocol to take home</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Functional Mobility Assessment</p>
+    <p class="modality-desc">Not a workout — a guided assessment of how well your team's bodies actually move. Identify restrictions and imbalances from years of desk work, then leave with a personalized 10-minute daily routine. The same methodology used by EXOS for Intel and Humana's corporate wellness programs, and by Dr. Kelly Starrett for elite performers.</p>
+    <p class="science-note">60 minutes &nbsp;·&nbsp; Surprisingly revealing &nbsp;·&nbsp; High-value takeaway for every participant</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Sleep Optimization Workshop</p>
+    <p class="modality-desc">Sleep is the single most important performance lever for executives. A 90-minute workshop covering the science of sleep architecture, circadian rhythm optimization, and evidence-based protocols for better rest — paired with sleep-optimized room amenities during your stay: blackout environments, temperature regulation, blue-light-blocking glasses, and magnesium supplementation. Inspired by the sleep programs at Equinox Hotel and Six Senses.</p>
+    <p class="science-note">90 minutes &nbsp;·&nbsp; Optional sleep tracking with loaner wearables &nbsp;·&nbsp; Measurable improvement during a 2–3 night stay</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Adaptogenic Elixir Bar &amp; Functional Nutrition</p>
+    <p class="modality-desc">A hands-on workshop where your team learns to build functional drinks with adaptogens — ashwagandha, reishi, lion's mane, cordyceps — guided by our team at Calabra. Followed by a longevity-focused group meal built around anti-inflammatory, gut-supporting ingredients. Part cooking class, part education, entirely delicious. The format that SHA Wellness and Blue Zones Kitchen have made famous.</p>
+    <p class="science-note">2 hours &nbsp;·&nbsp; Includes full meal &nbsp;·&nbsp; Recipe cards to take home</p>
+  </div>
+
+  <div class="modality-card">
+    <p class="modality-name">Dosha Yoga</p>
+    <p class="modality-desc">Yoga sessions customized to each individual's Ayurvedic constitution. Not a generic class — a deeply personalized practice. Assessments at the start, individual adjustments throughout.</p>
+    <p class="science-note">$350 per session &nbsp;·&nbsp; Group pricing available</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Digital Detox Programming</p>
+    <p class="modality-desc">Structured device surrender using Yondr pouches — the same technology used at concerts and Dave Chappelle shows. Phones locked away, replaced with journaling, conversation cards, nature walks, and analog connection. Executives consistently report this as the single most impactful element of any retreat. It feels playful, not punitive.</p>
+    <p class="science-note">Half-day to full retreat &nbsp;·&nbsp; Yondr pouches provided &nbsp;·&nbsp; Replacement activities curated</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">New</span>
+    <p class="modality-name">Executive Journaling &amp; Reflection</p>
+    <p class="modality-desc">Facilitated journaling using frameworks from the world's most effective leaders — Tim Ferriss's Fear Setting, Ray Dalio's Pain + Reflection protocol, and Stoic premeditatio malorum. Each participant receives a premium journal and writes a sealed letter to their future self, mailed six months later. Low cost, profoundly high impact.</p>
+    <p class="science-note">45–60 minutes &nbsp;·&nbsp; Premium journal included &nbsp;·&nbsp; Letter mailed 6 months post-retreat</p>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- 06 — COMING SOON -->
+<!-- ============================================ -->
+<div class="section">
+  <p class="section-num">06</p>
+  <p class="section-title">Coming Soon</p>
+  <p class="section-subtitle">What's Next at The Club</p>
+
+  <div class="modality-card">
+    <span class="badge-new">Coming Soon</span>
+    <p class="modality-name">VO&#x2082; Max Testing</p>
+    <p class="modality-desc">Clinical-grade cardiopulmonary testing. Know your exact aerobic capacity and personalize your Zone 2 training. The single most important biomarker for longevity, according to Dr. Peter Attia — soon available on-site.</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">Coming Soon</span>
+    <p class="modality-name">Reformer Pilates Studio</p>
+    <p class="modality-desc">Our pop-up goes permanent. Full reformer studio with daily classes, private sessions, and a 6-week progressive series by master instructor Erika Bloom.</p>
+  </div>
+
+  <div class="modality-card">
+    <span class="badge-new">Coming Soon</span>
+    <p class="modality-name">Floatation Therapy Suite</p>
+    <p class="modality-desc">Sensory deprivation float rooms — 1,000+ pounds of Epsom salt, body-temperature water, zero light, zero sound. 60 minutes of complete neural quiet. The ultimate reset for executives who are always "on." A signature offering at Six Senses and Lanserhof.</p>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- 07 — CURATED PACKAGES -->
+<!-- ============================================ -->
+<div class="section">
+  <p class="section-num">07</p>
+  <p class="section-title">Curated Packages</p>
+  <p class="section-subtitle">Three Ways to Begin</p>
+
+  <p class="body-text">
+    Every program is fully customizable. These packages represent our most popular starting points — designed from the ground up for corporate groups, informed by the best wellness programming in the world.
+  </p>
+
+  <!-- Package 1: The Reset -->
+  <div class="package-card">
+    <p class="package-duration">4</p>
+    <p class="package-unit">Hours &nbsp;·&nbsp; Half Day</p>
+    <p class="package-name">The Reset</p>
+    <div class="package-item">
+      <span>&mdash;</span> Guided breathwork session (45 min)<br>
+      <span>&mdash;</span> Contrast therapy circuit — sauna + cold plunge (60 min)<br>
+      <span>&mdash;</span> Recovery lounge — compression boots + red light therapy (30 min)<br>
+      <span>&mdash;</span> Rooftop sound bath to close (60 min)
+    </div>
+    <p class="science-note" style="margin-top: 16px;">Ideal for: Team offsites, mid-conference recovery, client entertainment</p>
+  </div>
+
+  <!-- Package 2: Peak Performance -->
+  <div class="package-card">
+    <p class="package-duration">1</p>
+    <p class="package-unit">Day &nbsp;·&nbsp; Full Immersion</p>
+    <p class="package-name">Peak Performance</p>
+    <div class="package-item">
+      <span>&mdash;</span> Sunrise beach run or coastal shinrin-yoku walk<br>
+      <span>&mdash;</span> Functional mobility assessment with personalized protocols<br>
+      <span>&mdash;</span> HRV biofeedback workshop with loaner wearables<br>
+      <span>&mdash;</span> Adaptogenic elixir bar + longevity lunch at Calabra<br>
+      <span>&mdash;</span> Ice bath &amp; breathwork challenge workshop<br>
+      <span>&mdash;</span> Cacao ceremony + sound bath under the stars
+    </div>
+    <p class="science-note" style="margin-top: 16px;">Ideal for: Leadership teams, top performer rewards, annual retreats</p>
+  </div>
+
+  <!-- Package 3: Executive Longevity -->
+  <div class="package-card">
+    <p class="package-duration">2–3</p>
+    <p class="package-unit">Days &nbsp;·&nbsp; The Full Program</p>
+    <p class="package-name">Executive Longevity Retreat</p>
+    <div class="package-item">
+      <span>&mdash;</span> Sleep optimization workshop + sleep-tracked rooms<br>
+      <span>&mdash;</span> Daily contrast therapy and guided cold plunge<br>
+      <span>&mdash;</span> HRV biofeedback training with personal stress protocols<br>
+      <span>&mdash;</span> Functional mobility assessment + take-home routine<br>
+      <span>&mdash;</span> Surya Spa Abhyanga or Vishesh treatment<br>
+      <span>&mdash;</span> Digital detox afternoon with Yondr pouches<br>
+      <span>&mdash;</span> Sunset shinrin-yoku on the coast<br>
+      <span>&mdash;</span> Executive journaling + letter-to-future-self ceremony<br>
+      <span>&mdash;</span> Functional nutrition cooking workshop at Calabra<br>
+      <span>&mdash;</span> Closing sound bath + personalized wellness report
+    </div>
+    <p class="science-note" style="margin-top: 16px;">Ideal for: C-suite offsites, founder retreats, annual leadership development &nbsp;·&nbsp; Inspired by the multi-day programs at SHA Wellness, Lanserhof &amp; Six Senses</p>
+  </div>
+
+  <div class="pull-quote">
+    "Companies that invest in employee wellbeing see 21% higher profitability and 41% lower absenteeism."
+    <div class="pull-quote-attr">— Gallup Workplace Study</div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- 08 — THE DIFFERENCE -->
+<!-- ============================================ -->
+<div class="section">
+  <p class="section-num">08</p>
+  <p class="section-title">The Difference</p>
+  <p class="section-subtitle">What Your Team Takes Home</p>
+
+  <p class="body-text">
+    The gap between a great corporate wellness experience and a forgettable one is what happens after. Every program at Santa Monica Proper is designed so your team leaves with tools they'll actually use — not just a memory.
+  </p>
+
+  <div style="margin: 28px 0;">
+    <div class="surya-block">
+      <p class="modality-name">Personalized Protocols</p>
+      <p class="modality-desc">Every participant receives a take-home wellness plan — mobility routines, breathing techniques, sleep protocols, and HRV data — tailored to their body and goals.</p>
+    </div>
+    <div class="surya-block">
+      <p class="modality-name">The Letter</p>
+      <p class="modality-desc">A sealed letter to their future self, written during the retreat and mailed six months later. A quiet, lasting connection to the experience.</p>
+    </div>
+    <div class="surya-block">
+      <p class="modality-name">Ongoing Access</p>
+      <p class="modality-desc">Preferred corporate rates for your team to book treatments, recovery sessions, and fitness programming year-round. Wellness as a benefit, not a one-time event.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============================================ -->
+<!-- CTA -->
+<!-- ============================================ -->
+<div class="section" style="text-align: center; padding: 60px 50px;">
+  <h2 style="margin-bottom: 20px;">
+    Let's Build Your<br>Corporate Wellness Program
+  </h2>
+  <p class="body-text" style="max-width: 480px; margin: 0 auto 36px auto; text-align: center;">
+    Every program is fully customizable to your team's size, goals, and budget. We'd welcome the chance to walk you through the space in person. Complimentary site visits are available for corporate partners.
+  </p>
+  <div>
+    <a href="mailto:smp.club@properhotel.com?subject=Corporate%20Wellness%20Inquiry" class="cta-btn">Schedule a Visit</a>
+    <a href="tel:+13106209990" class="cta-btn-outline">Call 310.620.9990</a>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- FOOTER -->
+<!-- ============================================ -->
+<div class="footer">
+  <p class="tagline">L I V E &nbsp; P R O P E R . &nbsp; S T A Y &nbsp; P R O P E R .</p>
+  <p style="margin-bottom: 20px;">
+    <a href="mailto:smp.club@properhotel.com">smp.club@properhotel.com</a><br>
+    <a href="tel:+13106209990">310.620.9990</a>
+  </p>
+  <p>
+    Santa Monica Proper Hotel<br>
+    700 Wilshire Boulevard<br>
+    Santa Monica, California 90401
+  </p>
+  <p style="margin-top: 24px; font-size: 11px; color: #6b6560;">
+    &copy; 2026 Proper Hospitality. All rights reserved.
+  </p>
+</div>
+
+</div><!-- /email-body -->
+</div><!-- /email-wrapper -->
+</body>
+</html>
